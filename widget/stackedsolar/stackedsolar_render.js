@@ -203,7 +203,7 @@ function stackedsolar_plot(chart, ticks){
                 data: chart.series[i],
                 color: STACKEDSOLAR_COLOURS[i],
                 stack: true,
-                bars: { show: true, align: "center", barWidth: CHART_BAR_WIDTH, fill: true }
+                bars: { show: true, align: "center", barWidth: chart_bar_width(ticks === "month" ? 30 * CHART_DAY : CHART_DAY), fill: true }
             });
     }
 
