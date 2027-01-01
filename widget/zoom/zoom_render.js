@@ -487,7 +487,7 @@ function zoom_plot(chart, ticks){
         xaxis.max = chart.window.end;
         xaxis.autoScale = "none";
     } else {
-        series.bars = { show: true, align: "center", barWidth: CHART_BAR_WIDTH, fill: true };
+        series.bars = { show: true, align: "center", barWidth: chart_bar_width(zoom_period_length(chart.view)), fill: true };
         xaxis.minTickSize = [1, ticks];
         xaxis.tickLength = 1;
         // Bars sit centred on the start of their period, so the axis runs half a

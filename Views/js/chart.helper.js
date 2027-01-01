@@ -397,10 +397,16 @@ function chart_place(plot, frame){
 }
 
 // How wide a bar is drawn, as a share of the step between one and the next.
-// Flot 5 reads barWidth that way, where flot 0.8 took it in axis units, so the
-// visualisations gave it a number of seconds. The graph engine uses the same
-// 0.8 for every mode it draws bars in.
+// The graph engine uses the same 0.8 for every mode it draws bars in.
 var CHART_BAR_WIDTH = 0.8;
+
+// The barWidth for bars a given step apart, in axis units. A plain number is
+// read by flot 5 as a share of the smallest gap between points, and a single
+// point has no gap, so a chart with one bar (a monthly view in January, a new
+// feed) drew it as a hairline. [width, true] is taken in axis units as it is.
+function chart_bar_width(step){
+    return [CHART_BAR_WIDTH * step, true];
+}
 
 // Whether a chart can be drawn, and the options every chart widget draws
 // with: no shadow, no legend, and the axis colour on the ticks, grid and

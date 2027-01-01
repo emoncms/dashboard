@@ -137,7 +137,7 @@ function orderbars_plot(chart){
     chart.plot = Flot.plot(chart.plotel, [{
                 data: chart.data,
                 color: ORDERBARS_COLOUR,
-                bars: { show: true, align: "center", barWidth: CHART_BAR_WIDTH, fill: true }
+                bars: { show: true, align: "center", barWidth: chart_bar_width(1), fill: true }
             }], options);
 }
 
